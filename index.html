@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scientific Calculator</title>
+  <link rel="stylesheet" href="CSS/styles.css">
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- left: calculadora -->
+    <main class="calculator-panel" role="application" aria-label="Calculadora científica">
+      <div class="container">
+        <!-- LINHA 1: visor -->
+        <div class="display">
+          <input id="screen" type="text" placeholder="0" autocomplete="off">
+        </div>
+
+        <div class="btns">
+          <!-- LINHA 2: ON/OFF, C, RAIZ, ^ -->
+          <div class="row">
+            <button id="powerBtn" onclick="togglePower()">ON</button>
+            <button id="ac" onclick="screen.value=''" class="control">C</button>
+            <button onclick="sqrt()" class="control">√</button>
+            <button onclick="pow()" class="control">^</button>
+          </div>
+
+          <!-- LINHA 3: 7,8,9,× -->
+          <div class="row">
+            <button class="btn">7</button>
+            <button class="btn">8</button>
+            <button class="btn">9</button>
+            <button class="btn">×</button>
+          </div>
+
+          <!-- LINHA 4: 4,5,6,+ -->
+          <div class="row">
+            <button class="btn">4</button>
+            <button class="btn">5</button>
+            <button class="btn">6</button>
+            <button class="btn">+</button>
+          </div>
+
+          <!-- LINHA 5: 1,2,3,- -->
+          <div class="row">
+            <button class="btn">1</button>
+            <button class="btn">2</button>
+            <button class="btn">3</button>
+            <button class="btn">-</button>
+          </div>
+
+          <!-- LINHA 6: 0, ponto, %, ÷ -->
+          <div class="row">
+            <button class="btn">0</button>
+            <button class="btn">.</button>
+            <button class="btn">%</button>
+            <button class="btn">÷</button>
+          </div>
+
+          <!-- LINHA 7: funções científicas e constantes -->
+          <div class="row-func">
+            <button onclick="sin()">sin</button>
+            <button onclick="cos()">cos</button>
+            <button onclick="tan()">tan</button>
+            <button onclick="log()">log</button>
+            <button onclick="pi()">π</button>
+            <button onclick="e()">e</button>
+            <button onclick="fact()">n!</button>
+          </div>
+
+          <!-- LINHA final: (, ), = -->
+          <div class="row">
+            <button class="btn">(</button>
+            <button class="btn">)</button>
+            <button id="eval" onclick="calculate()" class="equals">=</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- right: histórico -->
+    <aside class="history-panel" aria-label="Histórico de operações">
+      <div class="history-header">
+        <h3>Histórico</h3>
+        <div class="history-actions">
+          <button id="clearHistoryBtn" title="Limpar histórico">Limpar</button>
+          <button id="downloadHistoryBtn" title="Baixar histórico">Baixar</button>
+        </div>
+      </div>
+      <div class="history-body">
+        <ul id="history" aria-live="polite"></ul>
+      </div>
+    </aside>
+  </div>
+
+  <script defer src="JS/script.js"></script>
+</body>
+</html>
